@@ -4,7 +4,7 @@
 
 ## Как посмотреть
 
-Откройте `index.html` в браузере. В проекте нет шага сборки и серверной части.
+Откройте `index.html` в браузере. Сайт работает на GitHub Pages без сборки.
 
 ## Как добавить фотографии
 
@@ -21,6 +21,21 @@ photo: {
 В `birthday.js` также можно поменять текст письма, подпись и пожелание после свечей. Порядок снимков и подписи альбома задаются в массиве `gallery`. Файлы альбома лежат в `assets/gallery/`.
 
 ## Как открыть в Telegram
+
+### Кнопка в ответ на /start
+
+Бот в папке `bot/` отвечает в личном чате кнопкой «Открыть открытку 💌». Кнопка открывает [опубликованную открытку](https://arnautovaksyu09-jpg.github.io/12.12/) внутри Telegram. [Документация кнопки Mini App](https://core.telegram.org/bots/api#inlinekeyboardbutton)
+
+Сохраните токен бота из [@BotFather](https://t.me/BotFather) локально в файле `bot/.env` в формате `BOT_TOKEN=ваш_токен`. Затем запустите бот через [uv](https://docs.astral.sh/uv/concepts/projects/run/).
+
+```sh
+cd bot
+uv run --env-file .env python bot.py
+```
+
+Для ответа на `/start` процесс бота должен быть запущен на компьютере или сервере с доступом к Telegram. Сайт открытки размещён на GitHub Pages.
+
+### Прямая ссылка на Mini App
 
 1. Опубликуйте файлы проекта на статическом хостинге с HTTPS. Открытие URL должно показывать `index.html`.
 2. Откройте [@BotFather](https://t.me/BotFather), выберите своего бота или создайте его через `/newbot`. В настройках бота откройте **Main Mini App** и укажите HTTPS-адрес. [Документация Telegram](https://core.telegram.org/bots/webapps#launching-the-main-mini-app)
